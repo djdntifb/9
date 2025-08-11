@@ -1,0 +1,49 @@
+
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halifax Time</title><link rel="stylesheet" href="./assets/styles.css"></head>
+<body>
+<header class="shell topbar"><div><img src="./assets/logo.svg" alt="logo" style="height:36px"></div>
+<nav id="nav" class="nav hidden">
+  <button data-view="timer">Timer</button><button data-view="timesheet">Timesheet</button><button data-view="approvals">Approvals</button>
+  <button data-view="invoices">Invoices</button><button id="logout" class="danger">Logout</button>
+</nav></header>
+<main class="shell">
+<section id="login-view" class="panel">
+  <h1>Welcome</h1>
+  <div class="grid-3"><div><label>Email</label><input id="email" value="alex.morgan@example.com"></div>
+  <div><label>Password</label><input id="password" type="password" value="demo123"></div>
+  <button id="login-btn" class="primary">Sign in</button></div>
+  <div class="notice">Admin alex.morgan@example.com / demo123</div>
+</section>
+<section id="timer-view" class="panel hidden">
+  <div id="resume-banner" class="notice hidden"></div>
+  <div class="grid-3">
+    <div><label>Client</label><select id="client-select"></select></div>
+    <div class="timer" id="timer-display">00:00:00</div>
+    <button id="start-stop-btn" class="primary">Start</button>
+  </div>
+</section>
+<div id="stop-modal" class="modal hidden"><div class="modal-card">
+  <h3>Stop Timer — Add Work Description</h3>
+  <textarea id="work-note" rows="4"></textarea>
+  <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:10px">
+    <button id="cancel-stop" class="ghost">Cancel</button><button id="confirm-stop" class="primary">Save</button>
+  </div>
+</div></div>
+</main>
+<script>
+// Force-hide modal on load to avoid stuck state
+document.addEventListener('DOMContentLoaded',()=>{
+  const m=document.getElementById('stop-modal'); if(m) m.classList.add('hidden');
+  document.getElementById('login-btn').addEventListener('click',()=>{
+    document.getElementById('nav').classList.remove('hidden');
+    document.getElementById('login-view').classList.add('hidden');
+    document.getElementById('timer-view').classList.remove('hidden');
+  });
+  // Cancel also hides properly
+  document.getElementById('cancel-stop').addEventListener('click',()=>{
+    document.getElementById('stop-modal').classList.add('hidden');
+  });
+});
+</script>
+</body></html>
